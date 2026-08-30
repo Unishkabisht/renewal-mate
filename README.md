@@ -51,12 +51,7 @@ RenewalMate solves this. It is a manual-entry subscription tracker that sends yo
 
 ---
 
-## 🖼️ Screenshots
 
-### Landing Page
-The landing page explains the core value proposition and lets users sign up in one click.
-
-![Landing Page](docs/assets/landing.png)
 
 ### Dashboard
 The authenticated dashboard shows your spend summary, upcoming renewals, and spend-by-category breakdown — all in a beautiful glassmorphic layout.
