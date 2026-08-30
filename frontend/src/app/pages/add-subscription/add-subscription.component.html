@@ -1,0 +1,149 @@
+<div class="add-sub-container">
+  <div class="add-sub-card glass-panel">
+    <div class="card-header">
+      <h2>Add Subscription</h2>
+      <p>Enter the details of your new subscription to start tracking it.</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-banner">
+      {{ errorMessage }}
+    </div>
+
+    <form class="add-sub-form" (submit)="onSubmit($event)">
+      
+      <!-- Service Name -->
+      <div class="form-group full-width">
+        <label for="serviceName">Service Name <span class="required">*</span></label>
+        <input type="text" id="serviceName" name="serviceName"
+          [value]="payload.serviceName"
+          (input)="payload.serviceName = $any($event.target).value"
+          placeholder="e.g. Netflix, Spotify, AWS" required>
+      </div>
+
+      <!-- Amount and Currency -->
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label for="amount">Amount <span class="required">*</span></label>
+          <input type="number" id="amount" name="amount"
+            [value]="payload.amount"
+            (input)="payload.amount = +$any($event.target).value"
+            placeholder="0.00" step="0.01" min="0" required>
+        </div>
+        <div class="form-group flex-1">
+          <label for="currency">Currency</label>
+          <select id="currency" name="currency"
+            [value]="payload.currency"
+            (change)="payload.currency = $any($event.target).value">
+            <optgroup label="Americas">
+              <option value="USD">USD — US Dollar ($)</option>
+              <option value="CAD">CAD — Canadian Dollar (C$)</option>
+              <option value="MXN">MXN — Mexican Peso (MX$)</option>
+              <option value="BRL">BRL — Brazilian Real (R$)</option>
+              <option value="ARS">ARS — Argentine Peso (AR$)</option>
+              <option value="CLP">CLP — Chilean Peso (CLP$)</option>
+              <option value="COP">COP — Colombian Peso (COL$)</option>
+              <option value="PEN">PEN — Peruvian Sol (S/.)</option>
+            </optgroup>
+            <optgroup label="Europe">
+              <option value="EUR">EUR — Euro (€)</option>
+              <option value="GBP">GBP — British Pound (£)</option>
+              <option value="CHF">CHF — Swiss Franc (Fr)</option>
+              <option value="SEK">SEK — Swedish Krona (kr)</option>
+              <option value="NOK">NOK — Norwegian Krone (kr)</option>
+              <option value="DKK">DKK — Danish Krone (kr)</option>
+              <option value="PLN">PLN — Polish Złoty (zł)</option>
+              <option value="CZK">CZK — Czech Koruna (Kč)</option>
+              <option value="HUF">HUF — Hungarian Forint (Ft)</option>
+              <option value="RUB">RUB — Russian Ruble (₽)</option>
+              <option value="TRY">TRY — Turkish Lira (₺)</option>
+              <option value="UAH">UAH — Ukrainian Hryvnia (₴)</option>
+            </optgroup>
+            <optgroup label="Asia & Pacific">
+              <option value="INR">INR — Indian Rupee (₹)</option>
+              <option value="CNY">CNY — Chinese Yuan (¥)</option>
+              <option value="JPY">JPY — Japanese Yen (¥)</option>
+              <option value="KRW">KRW — South Korean Won (₩)</option>
+              <option value="HKD">HKD — Hong Kong Dollar (HK$)</option>
+              <option value="SGD">SGD — Singapore Dollar (S$)</option>
+              <option value="AUD">AUD — Australian Dollar (A$)</option>
+              <option value="NZD">NZD — New Zealand Dollar (NZ$)</option>
+              <option value="TWD">TWD — Taiwan Dollar (NT$)</option>
+              <option value="MYR">MYR — Malaysian Ringgit (RM)</option>
+              <option value="THB">THB — Thai Baht (฿)</option>
+              <option value="IDR">IDR — Indonesian Rupiah (Rp)</option>
+              <option value="PHP">PHP — Philippine Peso (₱)</option>
+              <option value="VND">VND — Vietnamese Dong (₫)</option>
+              <option value="PKR">PKR — Pakistani Rupee (₨)</option>
+              <option value="BDT">BDT — Bangladeshi Taka (৳)</option>
+              <option value="LKR">LKR — Sri Lankan Rupee (රු)</option>
+              <option value="NPR">NPR — Nepalese Rupee (रू)</option>
+              <option value="KZT">KZT — Kazakhstani Tenge (₸)</option>
+            </optgroup>
+            <optgroup label="Middle East & Africa">
+              <option value="AED">AED — UAE Dirham (د.إ)</option>
+              <option value="SAR">SAR — Saudi Riyal (﷼)</option>
+              <option value="QAR">QAR — Qatari Riyal (ر.ق)</option>
+              <option value="KWD">KWD — Kuwaiti Dinar (K.D)</option>
+              <option value="ILS">ILS — Israeli Shekel (₪)</option>
+              <option value="EGP">EGP — Egyptian Pound (E£)</option>
+              <option value="NGN">NGN — Nigerian Naira (₦)</option>
+              <option value="KES">KES — Kenyan Shilling (KSh)</option>
+              <option value="ZAR">ZAR — South African Rand (R)</option>
+              <option value="GHS">GHS — Ghanaian Cedi (GH₵)</option>
+              <option value="MAD">MAD — Moroccan Dirham</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <!-- Billing Cycle -->
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label for="billingCycle">Billing Cycle</label>
+          <select id="billingCycle" name="billingCycle"
+            [value]="payload.billingCycle"
+            (change)="payload.billingCycle = $any($event.target).value">
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+            <option value="custom">Custom (Days)</option>
+          </select>
+        </div>
+        
+        <div class="form-group flex-1" *ngIf="payload.billingCycle === 'custom'">
+          <label for="customCycleDays">Custom Days</label>
+          <input type="number" id="customCycleDays" name="customCycleDays"
+            [value]="payload.customCycleDays"
+            (input)="payload.customCycleDays = +$any($event.target).value"
+            placeholder="e.g. 14" min="1">
+        </div>
+      </div>
+
+      <!-- Next Renewal Date & Category -->
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label for="nextRenewalDate">Next Renewal Date <span class="required">*</span></label>
+          <input type="date" id="nextRenewalDate" name="nextRenewalDate"
+            [value]="payload.nextRenewalDate"
+            (input)="payload.nextRenewalDate = $any($event.target).value"
+            required>
+        </div>
+        
+        <div class="form-group flex-1">
+          <label for="category">Category</label>
+          <input type="text" id="category" name="category"
+            [value]="payload.category"
+            (input)="payload.category = $any($event.target).value"
+            placeholder="e.g. Entertainment">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="button button-secondary" (click)="cancel()">Cancel</button>
+        <button type="submit" class="button button-primary" [disabled]="isLoading">
+          {{ isLoading ? 'Saving...' : 'Save Subscription' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
