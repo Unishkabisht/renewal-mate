@@ -404,25 +404,4 @@ sequenceDiagram
 | Money saved | Self-reported cancellations via post-reminder survey |
 | Paid conversion | % of free users upgrading within 60 days |
 
----
 
-## 🤝 Contributing
-
-1. Fork the repo
-2. Create a feature branch: `git checkout -b feat/your-feature`
-3. Commit: `git commit -m "feat: your feature"`
-4. Push: `git push origin feat/your-feature`
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-MIT © RenewalMate Contributors
-
----
-
-<div align="center">
-  <b>Made with ♥ to save you from surprise charges.</b><br>
-  <i>Stop paying for things you forgot you subscribed to.</i>
-</div>
