@@ -13,6 +13,8 @@
 
 </div>
 
+![Landing Page](docs/assets/landing-page.png)
+
 ---
 
 ## 📖 The Problem
@@ -57,6 +59,7 @@ RenewalMate solves this. It is a manual-entry subscription tracker that sends yo
 The authenticated dashboard shows your spend summary, upcoming renewals, and spend-by-category breakdown — all in a beautiful glassmorphic layout.
 
 > Dashboard with sidebar navigation, stat cards, and upcoming renewals list
+![Dashboard](docs/assets/dashboard.png)
 
 ---
 
@@ -403,5 +406,3 @@ sequenceDiagram
 | Reminder CTR | > 40% of reminders result in a Keep / Cancel action |
 | Money saved | Self-reported cancellations via post-reminder survey |
 | Paid conversion | % of free users upgrading within 60 days |
-
-
