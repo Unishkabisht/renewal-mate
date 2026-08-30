@@ -34,22 +34,22 @@ RenewalMate solves this. It is a manual-entry subscription tracker that sends yo
 
 ---
 
-## ✨ Features
+## Features
 
 | Feature | Status |
 |---|---|
-| 🔐 Email/password sign up & login with JWT | ✅ v1 |
-| ➕ Manually add subscriptions (name, amount, billing cycle, renewal date) | ✅ v1 |
-| 🗂️ Category tagging (Entertainment, Productivity, etc.) | ✅ v1 |
-| 📊 Dashboard with monthly/yearly spend + category breakdown | ✅ v1 |
-| 📅 Upcoming renewals sorted by nearest date | ✅ v1 |
-| 📧 Email reminders 2 days before + on renewal day | ✅ v1 |
-| ✅ One-click Keep / Cancel decision via email link | ✅ v1 |
-| 🌍 50+ currency symbols supported | ✅ v1 |
-| 🎨 Glassmorphic UI with animated sidebar | ✅ v1 |
-| 📱 WhatsApp reminders | 🔜 v2 (paid tier) |
-| 🏦 Auto-detect via bank statement / UPI | 🔜 v2 |
-| 👨‍👩‍👧 Family/shared subscriptions | 🔜 v3 |
+|  Email/password sign up & login with JWT | ✅ v1 |
+|  Manually add subscriptions (name, amount, billing cycle, renewal date) | ✅ v1 |
+|  Category tagging (Entertainment, Productivity, etc.) | ✅ v1 |
+|  Dashboard with monthly/yearly spend + category breakdown | ✅ v1 |
+|  Upcoming renewals sorted by nearest date | ✅ v1 |
+|  Email reminders 2 days before + on renewal day | ✅ v1 |
+|  One-click Keep / Cancel decision via email link | ✅ v1 |
+|  50+ currency symbols supported | ✅ v1 |
+|  Glassmorphic UI with animated sidebar | ✅ v1 |
+|  WhatsApp reminders | 🔜 v2 (paid tier) |
+|  Auto-detect via bank statement / UPI | 🔜 v2 |
+|  Family/shared subscriptions | 🔜 v3 |
 
 ---
 
@@ -63,7 +63,7 @@ The authenticated dashboard shows your spend summary, upcoming renewals, and spe
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ![Architecture Diagram](docs/assets/architecture.jpg)
 
@@ -109,7 +109,7 @@ node-cron (every 15 min)
 
 ---
 
-## 🔁 User Flow
+##  User Flow
 
 ```mermaid
 flowchart TD
@@ -142,7 +142,7 @@ flowchart TD
 
 ---
 
-## 🗄️ Data Model
+## Data Model
 
 ### `users`
 | Column | Type | Notes |
@@ -182,7 +182,7 @@ flowchart TD
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -324,7 +324,7 @@ subscription-tracker/
 
 ---
 
-## 🔔 Reminder Flow (Detailed)
+## Reminder Flow (Detailed)
 
 ```mermaid
 sequenceDiagram
@@ -359,7 +359,7 @@ sequenceDiagram
 
 ---
 
-## ⚠️ Edge Cases Handled
+##  Edge Cases Handled
 
 | Scenario | How it's handled |
 |---|---|
@@ -397,7 +397,7 @@ sequenceDiagram
 
 ---
 
-## 📊 Success Metrics
+##  Success Metrics
 
 | Metric | Target |
 |---|---|
