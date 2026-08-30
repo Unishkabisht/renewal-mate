@@ -6,8 +6,6 @@
 
 **A lightweight, privacy-first subscription tracker and renewal reminder tool built for individuals who are tired of surprise charges.**
 
-![Landing Page](docs/assets/landing.png)
-
 [![Angular](https://img.shields.io/badge/Angular-13-DD0031?style=flat-square&logo=angular)](https://angular.io/)
 [![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=flat-square&logo=node.js)](https://expressjs.com/)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://mysql.com/)
